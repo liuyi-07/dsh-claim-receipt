@@ -1,4 +1,4 @@
-# DSH Receipt — design & internals
+# Claim Receipt — design & internals
 
 This document is for people who want to audit or extend the plugin. The user-facing overview is in the [README](../README.md).
 
@@ -36,11 +36,11 @@ tool output.render(): receipt + guidanceFor() text  → agent appends receipt ve
 
 ## Host contract (DSH 0.3.0-rc.4)
 
-- Entry: `export function apply(ctx, config)` plus `export const name = 'dsh-receipt'` and `inject = ['tools', 'systemPrompt', 'sessionQuery']`.
+- Entry: `export function apply(ctx, config)` plus `export const name = 'dsh-claim-receipt'` and `inject = ['tools', 'systemPrompt', 'sessionQuery']`.
 - Tool registration inside `ctx.inject(['tools'], sctx => { sctx.effect(() => sctx.tools.register({...})) })`:
   `{ name: 'receipt', description, parameters (JSON Schema), output: { schema, render(args, value) → [{type:'text', text}] }, execute(args, exec) }`.
 - `exec.agent.id` is the active session id. `ctx.sessionQuery.readSession(id)` resolves to a snapshot with `{ session: { id, cwd, … }, events, inheritedEventCount }`.
-- System prompt: `ctx.inject(['systemPrompt'], sctx => { sctx.effect(() => sctx.systemPrompt.section({ name: 'dsh-receipt:usage', order: 900, text: RECEIPT_GUIDANCE })) })`.
+- System prompt: `ctx.inject(['systemPrompt'], sctx => { sctx.effect(() => sctx.systemPrompt.section({ name: 'dsh-claim-receipt:usage', order: 900, text: RECEIPT_GUIDANCE })) })`.
 - The guidance asks the agent to (1) call `receipt` after verifying and before the final answer with 1–5 checkable claims, (2) fix ○/✗ items and call again rather than presenting them as done, (3) append only the final receipt **verbatim in a fenced code block as the last thing in the answer**, (4) skip the tool for pure conversation.
 
 ### Session event shapes consumed
@@ -142,7 +142,7 @@ Layout: top border with bilingual title, blank row, `No.`, date/turn/calls meta,
 
 `index.js` exports `apply(ctx)`, `name`, `inject`, `RECEIPT_GUIDANCE` and `guidanceFor`. Errors thrown from `execute` are tool errors (shown to the model): missing session id, missing snapshot events, invalid claims, probe infrastructure not initialized. Each execute call is one snapshot read + optional probes; bounded to 8 claims, 4 live URLs and a ~8 s per-URL timeout. No state is kept between calls, no files written, no configuration options in 0.1.0.
 
-`package.json`: `main: index.js`, `exports` for root/locale/icon, `files` whitelist, `dsh.bundle.patch: ./cordis.patch.yml` (inserts the `dsh-receipt` row). `engines.dsh: ^0.3.0-rc.4`. `private: true` — the name `dsh-receipt` on npm is unrelated; install from the clone/folder or GitHub.
+`package.json`: `main: index.js`, `exports` for root/locale/icon, `files` whitelist, `dsh.bundle.patch: ./cordis.patch.yml` (inserts the `dsh-claim-receipt` row). `engines.dsh: ^0.3.0-rc.4`. `private: true` — the name `dsh-claim-receipt` on npm is unrelated; install from the clone/folder or GitHub.
 
 ## Security & limitation notes
 

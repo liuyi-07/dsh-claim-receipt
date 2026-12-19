@@ -1,4 +1,4 @@
-# DSH Receipt · 验收回执
+# Claim Receipt · 验收回执
 
 [![tests](https://img.shields.io/badge/tests-31%20passing-10130F)](tests/) [![dependencies](https://img.shields.io/badge/runtime%20deps-0-F0441B)](#privacy--permissions) [![license](https://img.shields.io/badge/license-MIT-5c635a)](LICENSE)
 
@@ -7,12 +7,12 @@
 **A claim-by-claim evidence receipt for DeepSeek Harness answers.**  
 Turns "it works" into checkable proof from the current turn's own tool records.
 
-![DSH Receipt preview](docs/preview.png)
+![Claim Receipt preview](docs/preview.png)
 
 A DSH host plugin that registers one tool (`receipt`) and a short system-prompt section. When a turn did checkable work, the agent calls `receipt` with the completion claims it is about to make. The tool checks each claim against what actually happened **in this turn** — command exit codes, files written, HTTP status, git — and returns a receipt the agent appends verbatim at the end of its answer.
 
 ```text
-╭─ DSH RECEIPT ───────────────────────────────
+╭─ CLAIM RECEIPT ───────────────────────────────
 │
 │  No. 20261219-18198610
 │  2026-12-19 08:01 UTC · T1 · 5 calls
@@ -39,7 +39,7 @@ The whole receipt above is produced by the real engine — run `npm run preview`
 
 ## Why this exists
 
-When an AI agent says "done, all tests pass", you usually get a wall of text, not evidence. Asking it to double-check itself produces more text. DSH Receipt removes the self-report from the loop: **the claim comes from the agent, the evidence comes from the session log, and the verdict comes from code.**
+When an AI agent says "done, all tests pass", you usually get a wall of text, not evidence. Asking it to double-check itself produces more text. Claim Receipt removes the self-report from the loop: **the claim comes from the agent, the evidence comes from the session log, and the verdict comes from code.**
 
 - It reads only the **latest turn** of the session (from its `turn/start`), never earlier turns or memory.
 - A claim with no matching tool record is **○**, never "probably fine".
@@ -52,20 +52,32 @@ When an AI agent says "done, all tests pass", you usually get a wall of text, no
 **Requires** DeepSeek Harness `0.3.0-rc.4` (the host APIs used: `tools.register`, `systemPrompt.section`, `sessionQuery.readSession`). Node is only needed for development/tests; the plugin itself is plain ESM with zero runtime dependencies.
 
 ```bash
-git clone https://github.com/liuyi-07/dsh-receipt.git
-cd dsh-receipt
+git clone https://github.com/liuyi-07/dsh-claim-receipt.git
+cd dsh-claim-receipt
 npm test          # 31 tests, no install step needed
 npm run preview   # see a full receipt without touching DSH
 ```
 
-Install the bundle into DeepSeek Harness:
+Install the bundle into DeepSeek Harness.
+
+**From GitHub, one line** (CLI; add `--profile <name>` to target a specific profile):
+
+```bash
+dsh plugin add github:liuyi-07/dsh-claim-receipt
+```
+
+Or install the prebuilt tarball from [Releases](https://github.com/liuyi-07/dsh-claim-receipt/releases) (`dsh-claim-receipt-0.1.0.tgz`). There is no build step and no install script — the package is plain ESM with zero runtime dependencies.
+
+**Or from a local checkout:**
 
 1. Clone this repository (or download it).
-2. Open **DeepSeek Harness → Plugins**, install a local bundle from the `dsh-receipt` folder (or, from the agent side, install the bundle with `plugin_manager` → `install_bundle` pointing at the absolute folder path).
-3. Make sure the **dsh-receipt** row is enabled, and restart DeepSeek Harness if the host asks for it.
+2. Open **DeepSeek Harness → Plugins**, install a local bundle from the `dsh-claim-receipt` folder (or, from the agent side, install the bundle with `plugin_manager` → `install_bundle` pointing at the absolute folder path).
+3. Make sure the **dsh-claim-receipt** row is enabled, and restart DeepSeek Harness if the host asks for it.
 4. Start a session and ask for a receipt: *"修完这个 bug，跑测试，然后给我一张验收回执"* / *"Fix it, run the tests, then receipt the result."*
 
 That is the whole workflow. You do not call the tool yourself; the injected guidance tells the agent when and how to use it. If it does not call the tool, ask for the receipt explicitly, or say *"用 receipt 工具核对你的完成声明"*.
+
+> Name note: this project is `dsh-claim-receipt` (repository `liuyi-07/dsh-claim-receipt`). The npm package called `dsh-receipt` belongs to a different author; it is not this plugin.
 
 ### What you get back
 

@@ -1,4 +1,4 @@
 - insert:
-    - id: dsh-receipt
-      name: 'dsh-receipt'
+    - id: dsh-claim-receipt
+      name: 'dsh-claim-receipt'
       config: {}

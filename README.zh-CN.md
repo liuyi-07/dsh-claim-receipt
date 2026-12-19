@@ -1,4 +1,4 @@
-# DSH Receipt · 验收回执
+# Claim Receipt · 验收回执
 
 [![tests](https://img.shields.io/badge/tests-31%20passing-10130F)](tests/) [![dependencies](https://img.shields.io/badge/runtime%20deps-0-F0441B)](#隐私与权限) [![license](https://img.shields.io/badge/license-MIT-5c635a)](LICENSE)
 
@@ -7,12 +7,12 @@
 **给 DeepSeek Harness 的回答逐条出具凭据的「验收回执」插件。**  
 把「做好了」变成可以核对的东西：只读本轮自己的工具记录，不靠模型再自证一遍。
 
-![DSH Receipt 预览](docs/preview.png)
+![Claim Receipt 预览](docs/preview.png)
 
 一个 DSH 宿主插件：只注册一个工具 `receipt` 和一小段系统提示词。当这一轮确实做了可核对的工作时，智能体在最终回答前调用 `receipt`，提交它*即将发出*的完成声明；插件对照**本轮**真实发生的工具记录逐条核对——命令退出码、实际写入的文件、真实 HTTP 状态、git——返回一张回执，智能体把它原样贴在回答末尾。
 
 ```text
-╭─ DSH RECEIPT · 验收回执 ────────────────────
+╭─ CLAIM RECEIPT · 验收回执 ────────────────────
 │
 │  No. 20261219-83DD9C9F
 │  2026-12-19 08:01 UTC · 第 1 轮 · 5 次调用
@@ -41,7 +41,7 @@
 
 ## 为什么做这个
 
-AI 说「做完了，测试全过」的时候，递到你面前的是文字，不是证据；让它自查一遍，得到的还是文字。DSH Receipt 把「自证」从流程里拿掉：**声明由智能体提出，证据来自会话日志，裁决由代码给出。**
+AI 说「做完了，测试全过」的时候，递到你面前的是文字，不是证据；让它自查一遍，得到的还是文字。Claim Receipt 把「自证」从流程里拿掉：**声明由智能体提出，证据来自会话日志，裁决由代码给出。**
 
 - 只看会话的**最新一轮**（从该轮 `turn/start` 开始），不引用更早的轮次，也不凭记忆。
 - 找不到对应工具记录的声明是 **○**，不会「差不多算过」。
@@ -54,20 +54,32 @@ AI 说「做完了，测试全过」的时候，递到你面前的是文字，�
 **环境：** DeepSeek Harness `0.3.0-rc.4`（用到的宿主接口：`tools.register`、`systemPrompt.section`、`sessionQuery.readSession`）。插件本身是零运行时依赖的 ESM；Node 只在跑测试/预览时需要。
 
 ```bash
-git clone https://github.com/liuyi-07/dsh-receipt.git
-cd dsh-receipt
+git clone https://github.com/liuyi-07/dsh-claim-receipt.git
+cd dsh-claim-receipt
 npm test          # 31 项单测，不需要 npm install
 npm run preview   # 不启动 DSH 就能看一张完整回执
 ```
 
-装进 DeepSeek Harness：
+装进 DeepSeek Harness。
+
+**从 GitHub 一行安装**（CLI；要装进指定 profile 就加 `--profile <名称>`）：
+
+```bash
+dsh plugin add github:liuyi-07/dsh-claim-receipt
+```
+
+也可以直接装 [Releases](https://github.com/liuyi-07/dsh-claim-receipt/releases) 里的预构建包（`dsh-claim-receipt-0.1.0.tgz`）。没有构建步骤、没有安装脚本——整个插件是零运行时依赖的纯 ESM。
+
+**或者从本地目录安装：**
 
 1. 克隆或下载本仓库。
-2. 打开 **DeepSeek Harness → 插件（Plugins）**，选择从本地目录安装 bundle，指向 `dsh-receipt` 文件夹；或者让智能体用 `plugin_manager` 的 `install_bundle`，传这个文件夹的绝对路径。
-3. 确认 **dsh-receipt** 这一行处于启用状态；宿主若提示需要，按提示重启一次 DeepSeek Harness。
+2. 打开 **DeepSeek Harness → 插件（Plugins）**，选择从本地目录安装 bundle，指向 `dsh-claim-receipt` 文件夹；或者让智能体用 `plugin_manager` 的 `install_bundle`，传这个文件夹的绝对路径。
+3. 确认 **dsh-claim-receipt** 这一行处于启用状态；宿主若提示需要，按提示重启一次 DeepSeek Harness。
 4. 新开对话，直接要回执：*「修完这个 bug，跑测试，然后给我一张验收回执」* 或 *「修好、测完，把结果 receipt 一下」*。
 
 日常使用就这些。你不需要手动调工具：注入的说明会告诉智能体何时、如何调用。如果它没主动给，点名要：「用 receipt 工具核对你的完成声明」。
+
+> 名称说明：这个项目叫 `dsh-claim-receipt`（仓库 `liuyi-07/dsh-claim-receipt`）。npm 上名为 `dsh-receipt` 的包是另一位作者的项目，不是本插件；请按上面的 GitHub 地址或 Release 包安装。
 
 ### 怎么看这张单
 

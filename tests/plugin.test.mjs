@@ -36,7 +36,7 @@ test('plugin metadata: inject list, guidance section and tool are registered', (
   const snap = fixture('zh');
   const { registered, tool } = fakePluginHost(snap);
   assert.deepEqual(inject, ['tools', 'systemPrompt', 'sessionQuery']);
-  assert.equal(name, 'dsh-receipt');
+  assert.equal(name, 'dsh-claim-receipt');
   assert.equal(registered.tools.length, 1);
   assert.equal(tool.name, 'receipt');
   assert.equal(typeof tool.execute, 'function');
@@ -45,7 +45,7 @@ test('plugin metadata: inject list, guidance section and tool are registered', (
   assert.deepEqual(tool.parameters.required, ['claims']);
   assert.deepEqual(tool.parameters.properties.claims.items.properties.kind.enum, ['auto', 'tests', 'build', 'files', 'live', 'git', 'note']);
   assert.equal(registered.sections.length, 1);
-  assert.equal(registered.sections[0].name, 'dsh-receipt:usage');
+  assert.equal(registered.sections[0].name, 'dsh-claim-receipt:usage');
   assert.equal(registered.sections[0].order, 900);
   assert.equal(registered.sections[0].text, RECEIPT_GUIDANCE);
   assert.match(RECEIPT_GUIDANCE, /receipt/);
@@ -62,7 +62,7 @@ test('execute reads the active session snapshot and returns a rendered receipt',
   assert.equal(value.status, 'backed');
   assert.deepEqual(value.counts, { ok: 1, failed: 0, missing: 0, note: 0 });
   assert.match(value.number, /^\d{8}-[0-9A-F]{8}$/);
-  assert.match(value.receipt, /^╭─ DSH RECEIPT · 验收回执 /);
+  assert.match(value.receipt, /^╭─ CLAIM RECEIPT · 验收回执 /);
   assert.ok(value.receipt.includes('✓ 26 项测试全部通过'));
   assert.ok(value.receipt.includes('26 passed · exit 0'));
   assert.match(value.guidance, /VERBATIM/);
@@ -80,7 +80,7 @@ test('execute localizes by the user message when lang is omitted, and honours ex
 
   const en = fakePluginHost(fixture('en'));
   const b = await en.tool.execute({ claims: [{ text: 'All 26 tests pass', kind: 'tests' }], lang: 'en' }, { agent: { id: 's-real' } });
-  assert.match(b.receipt, /^╭─ DSH RECEIPT /);
+  assert.match(b.receipt, /^╭─ CLAIM RECEIPT /);
 
   const c = await en.tool.execute({ claims: [{ text: '26 项测试全部通过', kind: 'tests' }], lang: 'zh' }, { agent: { id: 's-real' } });
   assert.match(c.receipt, /验收回执/);

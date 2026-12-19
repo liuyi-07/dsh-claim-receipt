@@ -1,5 +1,5 @@
 /**
- * dsh-receipt · DeepSeek Harness host plugin
+ * dsh-claim-receipt · DeepSeek Harness host plugin
  *
  * Registers the `receipt` tool and a short system-prompt section. Before answering,
  * the agent lists the completion claims it is about to make; the tool checks each one
@@ -10,11 +10,11 @@ import { CLAIM_KINDS, MAX_CLAIMS, VERSION, issueReceipt } from './lib/engine.js'
 import { renderReceipt } from './lib/format.js';
 import { createProbe } from './lib/probes.js';
 
-export const name = 'dsh-receipt';
+export const name = 'dsh-claim-receipt';
 export const inject = ['tools', 'systemPrompt', 'sessionQuery'];
 
 export const RECEIPT_GUIDANCE = [
-  '## DSH Receipt · 验收回执',
+  '## Claim Receipt · 验收回执',
   'When a turn did checkable work (code, files, tests, builds, live URLs, git), finish with a receipt so the user can see what is actually backed by evidence.',
   '1. After the work is done and verified, and BEFORE your final answer, call the `receipt` tool with `claims`: 1–5 short, checkable sentences you are about to state as done, each with `kind`: tests | build | files | live | git (or auto). These are claims about what already happened in this turn — not plans and not new work.',
   '   - tests / build: say what passed or built, e.g. "All 26 tests pass", "The production build succeeds". The tool reads the exit code of this turn\'s last matching command (npm/pnpm test, node --test, pytest, vitest, jest, cargo test, …; build equivalents).',
@@ -28,7 +28,7 @@ export const RECEIPT_GUIDANCE = [
 ].join('\n');
 
 const TOOL_DESCRIPTION = [
-  'Issue a DSH Receipt (验收回执) that checks your completion claims one by one against the CURRENT turn\'s own tool records, then returns a plain-text receipt for the end of your final answer.',
+  'Issue a Claim Receipt (验收回执) that checks your completion claims one by one against the CURRENT turn\'s own tool records, then returns a plain-text receipt for the end of your final answer.',
   '',
   'How it works: it reads the active session snapshot (sessionQuery.readSession) and considers only the latest turn (from its turn/start). Nothing from earlier turns or from memory is used as evidence.',
   ' • kind "tests" / "build": exit code of the last matching command in this turn (npm/pnpm/yarn/bun test|build, node --test, pytest, vitest, jest, cargo/go/dotnet, tsc, vite build, make, …). Non-zero exit → ✗. Test pass counts are parsed from the output when present.',
@@ -137,7 +137,7 @@ export function apply(ctx) {
 
   ctx.inject(['systemPrompt'], (sctx) => {
     sctx.effect(() => sctx.systemPrompt.section({
-      name: 'dsh-receipt:usage',
+      name: 'dsh-claim-receipt:usage',
       order: 900,
       text: RECEIPT_GUIDANCE,
     }));

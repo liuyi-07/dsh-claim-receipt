@@ -73,7 +73,7 @@ const receipt = await issueReceipt({ events, cwd, lang, claims, probe });
 if (args.has('--json')) {
   console.log(JSON.stringify({ ...receipt, markdown: renderReceipt(receipt) }, null, 2));
 } else {
-  console.log('\n  DSH Receipt · offline demo — synthetic session events, deterministic probes\n');
+  console.log('\n  Claim Receipt · offline demo — synthetic session events, deterministic probes\n');
   console.log(renderReceipt(receipt).split('\n').map((l) => '  ' + l).join('\n'));
   console.log('\n  One claim is deliberately left as a self-claim (·): opinions are never stamped as evidence.\n');
 }

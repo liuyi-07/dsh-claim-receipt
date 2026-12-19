@@ -1,19 +1,19 @@
 {
-  "name": "dsh-receipt",
+  "name": "dsh-claim-receipt",
   "version": "0.1.0",
   "private": true,
   "main": "index.js",
-  "description": "DSH Receipt — a claim-by-claim evidence receipt for DeepSeek Harness answers. Turns 'it works' into checkable proof from the current turn's own tool records.",
+  "description": "Claim Receipt — a claim-by-claim evidence receipt for DeepSeek Harness answers. Turns 'it works' into checkable proof from the current turn's own tool records.",
   "type": "module",
   "license": "MIT",
   "author": "liuyi-07",
-  "homepage": "https://github.com/liuyi-07/dsh-receipt#readme",
+  "homepage": "https://github.com/liuyi-07/dsh-claim-receipt#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liuyi-07/dsh-receipt.git"
+    "url": "git+https://github.com/liuyi-07/dsh-claim-receipt.git"
   },
   "bugs": {
-    "url": "https://github.com/liuyi-07/dsh-receipt/issues"
+    "url": "https://github.com/liuyi-07/dsh-claim-receipt/issues"
   },
   "keywords": [
     "dsh-plugin",

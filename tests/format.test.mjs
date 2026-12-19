@@ -58,7 +58,7 @@ test('zh receipt: fully backed, width-bounded, stamped and parseable', async () 
   const md = renderReceipt(receipt);
   const lines = md.split('\n');
   for (const l of lines) assert.ok(displayWidth(l) <= RECEIPT_WIDTH, `line too wide (${displayWidth(l)}): ${l}`);
-  assert.equal(lines[0].startsWith('╭─ DSH RECEIPT · 验收回执 '), true);
+  assert.equal(lines[0].startsWith('╭─ CLAIM RECEIPT · 验收回执 '), true);
   assert.equal(lines.at(-1), '╰' + '─'.repeat(RECEIPT_WIDTH - 1));
   assert.ok(lines.every((l) => l.startsWith('│') || l.startsWith('├') || l.startsWith('╭') || l.startsWith('╰')));
   assert.ok(md.includes(`No. ${receipt.number}`));
@@ -81,7 +81,7 @@ test('en receipt: localized labels, stamp and footer', async () => {
   });
   assert.equal(receipt.lang, 'en');
   const md = renderReceipt(receipt);
-  assert.ok(md.startsWith('╭─ DSH RECEIPT '));
+  assert.ok(md.startsWith('╭─ CLAIM RECEIPT '));
   assert.ok(md.includes('├─ FULLY BACKED '));
   assert.match(md, /2026-12-19 08:30 UTC · T1 · 3 calls/);
   assert.ok(md.includes('✓ 1 backed ✗ 0 contradicted ○ 0 unproven'));
