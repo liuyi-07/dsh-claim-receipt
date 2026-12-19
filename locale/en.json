@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Receipt · 验收回执",
+    "description": "A claim-by-claim evidence receipt for DeepSeek Harness answers. Turns \"it works\" into checkable proof from the current turn's own tool records: command exit codes, written files, live URLs and git.",
+    "detail": "README.md"
+  }
+}

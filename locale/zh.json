@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Receipt · 验收回执",
+    "description": "给 DeepSeek Harness 的每个完成声明逐条出具凭据回执：只读本轮的工具记录——命令退出码、写入的文件、真实 HTTP 探测、git 记录——把「做好了」变成可核对的验收单。",
+    "detail": "README.zh-CN.md"
+  }
+}
